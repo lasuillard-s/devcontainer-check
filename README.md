@@ -9,7 +9,7 @@ A GitHub App that automates validation of your repository's Dev Container.
   <img src="docs/demo.png" />
 </p>
 
-## ✨ Features
+## Features
 
 > [!IMPORTANT]
 > This project is provided as-is. We do not offer any GitHub App for installation. To use it, you will need to deploy it by yourself.
@@ -21,7 +21,7 @@ Devcontainer Check is a TypeScript-based [Probot](https://probot.github.io/) app
 - **Update commit statuses** on the target repository when the runner workflow completes
 - **Support visibility-specific runners** for public and private repositories
 
-## ❔ How it works
+## How it works
 
 This app watches target repositories for `push` events and runner repositories for `workflow_run.completed` events.
 
@@ -46,14 +46,14 @@ sequenceDiagram
 - When no Dev Container files change, the app marks the commit as successful without dispatching a workflow.
 - Runner selection can vary by repository visibility through `RUNNER_REPOSITORY_FOR_PRIVATE` and `RUNNER_REPOSITORY_USE_PUBLIC_FOR_PRIVATE`.
 
-## 👂 Deploying the webhook handler
+## Deploying the webhook handler
 
 > [!NOTE]
 > The GitHub App must be installed and configured properly before deploying the application. This is not covered in this guide.
 
 This app is configured for Vercel through [`vercel.json`](./vercel.json). This project also offers an option to deploy the app to Vercel using Terraform. See the [`deploy/terraform-vercel`](./deploy/terraform-vercel) directory for deployment instructions.
 
-## 📏 Configuration
+## Configuration
 
 The most important environment variables are below. See [`.env.example`](./.env.example) and [`src/config.ts`](./src/config.ts) for the full list and defaults.
 
@@ -74,18 +74,18 @@ The most important environment variables are below. See [`.env.example`](./.env.
 | `PR_BRANCHES`                              | Comma-separated pull request base branch patterns. Defaults to `~DEFAULT_BRANCH`.                                                                       |
 | `ALLOWED_PRINCIPALS`                       | Comma-separated list of allowed principals (users/orgs). Defaults to `*` (all principals allowed). If explicitly empty, all installations are rejected. |
 
-## ⚠️ Limitations
+## Limitations
 
 - The app only checks file changes under `.devcontainer/` and `.devcontainer.example/`.
 - Pushes on branches outside `PUSH_BRANCHES` are ignored unless they are associated with a pull request whose base branch matches `PR_BRANCHES`.
 - Private target repositories require a private runner repository. This prevents private repository content leaks through a publicly exposed runner. You can disable this protection by setting `RUNNER_REPOSITORY_USE_PUBLIC_FOR_PRIVATE` to `true`, but use it at your own risk.
 - The runner workflow must upload the configured inputs artifact so the completion handler can map results back to the original commit.
 
-## 💖 Contributing
+## Contributing
 
 Please refer to [CONTRIBUTING.md](./CONTRIBUTING.md) for more information about contributing to this project.
 
-## 📜 License
+## License
 
 Copyright (C) 2026 Yuchan Lee
 
